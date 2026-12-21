@@ -1,0 +1,13 @@
+# gitleaks configuration (used automatically by the CI "Secret scanning" job).
+# Default rules apply everywhere. The website never holds secrets: its only settings are public NEXT_PUBLIC_* values.
+# The exception: unit tests, which use made-up tokens to test the API client and form rules.
+title = "SNS website gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Unit test fixtures (fake values only)"
+paths = [
+  '''^src/.*\.test\.ts$''',
+]

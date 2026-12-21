@@ -133,6 +133,11 @@ the backend, so changing something in the browser (a price, a role) achieves not
 - **Browser protections.** Strict security headers (no framing, content security policy, HTTPS only) are set in
   `next.config.ts`, and links that send people away after payment only go to allowed addresses.
 
+The full list of threats, defences and the automated test that proves each one is in
+[SECURITY.md](https://github.com/Tallest18/SNS_backend/blob/master/SECURITY.md), and every judgement call with its
+reason is in [DECISIONS.md](https://github.com/Tallest18/SNS_backend/blob/master/DECISIONS.md) (both in the backend
+repository, as they cover the whole platform).
+
 ## The look
 
 Black background, hot **pink** and **blue** from the SNS flyers, a brush-style headline font (Knewave) and a clean
@@ -250,13 +255,27 @@ together.
 - Check everything on a phone-sized screen first; the host runs parties from her phone.
 - Show times in Lagos time and money from kobo (`formatNaira`).
 
+### Automatic checks on GitHub
+
+Every push to `master` and every pull request runs these checks (*Actions* tab); a red cross means something needs
+fixing before it goes live:
+
+| Check | What it does | File |
+|---|---|---|
+| **CI** | Code style, type checks, all unit tests, a scan of the libraries for known security holes (`npm audit`), and a production build | `.github/workflows/ci.yml` |
+| **Secret scanning** | Looks through every commit for passwords or keys committed by mistake (gitleaks) | `.github/workflows/ci.yml`, `.gitleaks.toml` |
+| **Dependabot** | Opens a pull request each week when a library has an update | `.github/dependabot.yml` |
+| **OWASP ZAP** | Every Monday (or on demand) looks at the staging website for missing security headers, unsafe cookies and leaks. Set the repository variable `STAGING_SITE_URL` first | `.github/workflows/zap.yml`, `.zap/rules.tsv` |
+
+The backend has the same checks in its own repository.
+
 ### Putting it online (Vercel)
 
 1. Import the repository in Vercel.
 2. Add the four `NEXT_PUBLIC_*` variables (production values: your domain and the backend's `https://api.…`
    address, and the live Turnstile site key).
 3. Add the domain, with Cloudflare in front (SSL "Full (strict)").
-4. Deploy. Each push to the main branch deploys again.
+4. Deploy. Each push to `master` deploys again.
 
 Then check: the home page loads on a phone, a party page shows tickets, `/admin/login` works with two-step login, and
 `/scan` installs on a door phone.

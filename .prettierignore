@@ -5,3 +5,5 @@ coverage
 public
 package-lock.json
 next-env.d.ts
+# Docs are hand-formatted (wide tables); Prettier checks code and config only.
+*.md
