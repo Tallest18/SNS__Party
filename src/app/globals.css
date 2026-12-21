@@ -1,0 +1,75 @@
+@import 'tailwindcss';
+@config '../../tailwind.config.ts';
+
+/*
+ * SNS brand tokens: the ONLY place the hex values live in the frontend.
+ * tailwind.config.ts maps them to utilities (bg-brand-pink, text-brand-grey, ...).
+ * Contrast against the black background is checked by src/lib/brand.test.ts (WCAG AA).
+ * Keep backend/src/config/brand.ts in sync for emails and share cards.
+ */
+:root {
+  --brand-black: #0a0a0b;
+  --brand-surface: #141417;
+  --brand-surface-raised: #1c1c21;
+  --brand-border: #2a2a31;
+  /* Brand pink from the flyer: LARGE headlines, glows, accents and shapes. See DECISIONS.md D-06. */
+  --brand-pink: #e5197e;
+  /* Same hue, lighter: pink TEXT at body sizes (prices, inline highlights) on black. */
+  --brand-pink-bright: #f7449a;
+  /* Same hue, deeper: fills behind WHITE text (primary buttons, badges). */
+  --brand-pink-deep: #d6146f;
+  /* Secondary: links, accents, badges, "live" states. As a fill, pair with black text. */
+  --brand-blue: #1ea7e8;
+  --brand-white: #ffffff;
+  --brand-grey: #a1a1aa;
+  --brand-success: #22c55e;
+  --brand-warning: #f59e0b;
+  --brand-danger: #f87171;
+  /* WhatsApp's own green, for "Chat / Get tickets on WhatsApp" buttons only (black text). */
+  --brand-whatsapp: #25d366;
+
+  /* Headline face: Knewave unless the host picked another in Settings → Look (src/lib/theme.ts). */
+  --font-display: var(--font-knewave);
+
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background-color: var(--brand-black);
+    color: var(--brand-white);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+    font-family: var(--font-body), system-ui, sans-serif;
+    background-color: var(--brand-black);
+    color: var(--brand-grey);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Visible focus for keyboard users on the dark theme. */
+  :focus-visible {
+    outline: 3px solid var(--brand-blue);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--brand-pink);
+    color: var(--brand-white);
+  }
+}
+
+/* Short animations only, and none for people who ask for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

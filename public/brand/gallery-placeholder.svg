@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" role="img" aria-label="Photo coming soon">
+  <defs>
+    <radialGradient id="pink" cx="20%" cy="20%" r="60%">
+      <stop offset="0" stop-color="#E5197E" stop-opacity="0.55" />
+      <stop offset="1" stop-color="#E5197E" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="blue" cx="85%" cy="85%" r="60%">
+      <stop offset="0" stop-color="#1EA7E8" stop-opacity="0.5" />
+      <stop offset="1" stop-color="#1EA7E8" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="1080" height="1080" fill="#0A0A0B" />
+  <rect width="1080" height="1080" fill="url(#pink)" />
+  <rect width="1080" height="1080" fill="url(#blue)" />
+  <text x="540" y="560" text-anchor="middle" fill="#FFFFFF" font-family="Impact, 'Arial Black', sans-serif"
+        font-size="220" transform="rotate(-6 540 540)">SNS</text>
+  <text x="540" y="700" text-anchor="middle" fill="#A1A1AA" font-family="Inter, Arial, sans-serif"
+        font-size="44" letter-spacing="6">PHOTO COMING SOON</text>
+</svg>

@@ -1,0 +1,16 @@
+{
+  "name": "SNS Door Scanner",
+  "short_name": "SNS Door",
+  "description": "Ticket check-in for the SNS door team.",
+  "id": "/scan",
+  "start_url": "/scan",
+  "scope": "/scan",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0a0b",
+  "theme_color": "#0a0a0b",
+  "icons": [
+    { "src": "/scan-icon/192", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/scan-icon/512", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

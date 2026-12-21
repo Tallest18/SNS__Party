@@ -1,0 +1,28 @@
+# Dependencies (npm install)
+node_modules/
+
+# Next.js build output and caches
+/.next/
+/.next-verify/
+/out/
+/build/
+next-env.d.ts
+*.tsbuildinfo
+.vercel
+
+# Settings: only the documented template is tracked (everything else stays on your computer / in Vercel)
+.env
+.env.*
+!.env.example
+
+# Test output and logs
+/coverage/
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.pem
+.idea/
+.vscode/*
